@@ -1,0 +1,100 @@
+<html>
+<head>
+    <title>About</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+
+<!-- NAVBAR -->
+<nav class="h-[70px] relative w-full px-6 md:px-16 lg:px-24 xl:px-32 flex items-center justify-between z-30 bg-gradient-to-r from-indigo-700 to-violet-500 transition-all shadow-lg">
+    <a href="/" class="text-white text-2xl font-bold"> SocketWebServer</a>
+    
+    <ul class="text-white md:flex hidden items-center gap-10">
+        <li><a class="hover:text-white/70 transition" href="/">Home</a></li>
+        <li><a class="hover:text-white/70 transition" href="/about">About</a></li>
+        <li><a class="hover:text-white/70 transition" href="/media">Media</a></li>
+    </ul>
+
+    <button aria-label="menu-btn" type="button" class="menu-btn inline-block md:hidden active:scale-90 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="#fff">
+            <path d="M3 7a1 1 0 1 0 0 2h24a1 1 0 1 0 0-2zm0 7a1 1 0 1 0 0 2h24a1 1 0 1 0 0-2zm0 7a1 1 0 1 0 0 2h24a1 1 0 1 0 0-2z"/>
+        </svg>
+    </button>
+
+    <div class="mobile-menu absolute top-[70px] left-0 w-full bg-gradient-to-r from-indigo-700 to-violet-500 p-6 hidden md:hidden">
+        <ul class="flex flex-col space-y-4 text-white text-lg">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/media">Media</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="max-w-5xl mx-auto p-10 text-center">
+    <div class="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl shadow-xl p-12 mb-10 text-white">
+        <h1 class="text-5xl md:text-6xl font-bold mb-4">About This Project</h1>
+        <p class="text-xl md:text-2xl opacity-95">A learning project to understand HTTP/1.1 and socket programming.</p>
+    </div>
+    
+    <div class="bg-white rounded-2xl shadow-lg p-10 mb-10">
+        <h2 class="text-3xl font-bold mb-6 text-gray-800">Key Features</h2>
+        <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto text-left">
+            <div class="bg-indigo-50 p-6 rounded-xl border-l-4 border-indigo-400">
+                <p class="text-gray-700"><strong class="text-indigo-700">Multi-Page Routing:</strong> Handles /, /about, /media with custom 404 page</p>
+            </div>
+            <div class="bg-violet-50 p-6 rounded-xl border-l-4 border-violet-400">
+                <p class="text-gray-700"><strong class="text-violet-700">Static File Serving:</strong> Serves HTML, images, audio, and video with proper MIME types</p>
+            </div>
+            <div class="bg-indigo-50 p-6 rounded-xl border-l-4 border-indigo-400">
+                <p class="text-gray-700"><strong class="text-indigo-700">Socket Programming:</strong> Direct TCP/IP communication using Python's socket module</p>
+            </div>
+            <div class="bg-violet-50 p-6 rounded-xl border-l-4 border-violet-400">
+                <p class="text-gray-700"><strong class="text-violet-700">Multithreading:</strong> Handles multiple concurrent client connections</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bg-white rounded-2xl shadow-lg p-10">
+        <h2 class="text-3xl font-bold mb-6 text-gray-800">Technical Details</h2>
+        <div class="max-w-2xl mx-auto">
+            <table class="w-full text-left">
+                <tbody class="divide-y divide-gray-200">
+                    <tr class="hover:bg-gray-50">
+                        <td class="py-3 px-4 font-semibold text-gray-700">Language</td>
+                        <td class="py-3 px-4 text-gray-600">Python 3.x</td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                        <td class="py-3 px-4 font-semibold text-gray-700">Protocol</td>
+                        <td class="py-3 px-4 text-gray-600">HTTP/1.1 over TCP</td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                        <td class="py-3 px-4 font-semibold text-gray-700">Port</td>
+                        <td class="py-3 px-4 text-gray-600">8080</td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                        <td class="py-3 px-4 font-semibold text-gray-700">Core Module</td>
+                        <td class="py-3 px-4 text-gray-600">socket (no frameworks)</td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                        <td class="py-3 px-4 font-semibold text-gray-700">Supported Files</td>
+                        <td class="py-3 px-4 text-gray-600">HTML, JPG, PNG, MP3, MP4</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    const menuButtons = document.querySelectorAll('.menu-btn');
+    const mobileMenus = document.querySelectorAll('.mobile-menu');
+
+    menuButtons.forEach((btn, index) => {
+        btn.addEventListener('click', () => {
+            mobileMenus[index].classList.toggle('hidden');
+        });
+    });
+</script>
+
+</body>
+</html>
